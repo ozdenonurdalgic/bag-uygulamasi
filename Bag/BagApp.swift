@@ -65,7 +65,7 @@ struct BagKok: View {
     }
 }
 
-/// İleri seviye: üstte ince bölüm şeridi, altında seçili bölümün kendi ekranları.
+/// İleri seviye: üstte yalnız simgelerden oluşan ince bölüm şeridi, altında seçili bölümün kendi ekranları.
 /// Şerit üstte durur ki bölümlerin kendi alt sekme çubuklarıyla üst üste binmesin.
 private struct IleriSeviye: View {
     @Binding var bolum: Bolum
@@ -95,9 +95,8 @@ private struct IleriSeviye: View {
                 Button {
                     withAnimation(.snappy(duration: 0.25)) { bolum = b }
                 } label: {
-                    Label(b.ad, systemImage: b.simge)
-                        .font(.subheadline.weight(b == bolum ? .semibold : .regular))
-                        .labelStyle(.titleAndIcon)
+                    Image(systemName: b.simge)
+                        .font(.body.weight(b == bolum ? .semibold : .regular))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
                         .frame(maxWidth: .infinity)
@@ -108,6 +107,7 @@ private struct IleriSeviye: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(b == bolum ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                .accessibilityLabel(b.ad)
                 .accessibilityAddTraits(b == bolum ? .isSelected : [])
             }
             Menu {
