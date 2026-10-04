@@ -3,7 +3,7 @@
 Namaz, Zikir, Kelime Meal ve Ezber uygulamalarının tek çatısı. Yalnız iOS (18+).
 
 - **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
-- **İleri seviye:** Zikir · Meal · Ezber; üstteki şeritten geçilir, `…` menüsünden temele dönülür.
+- **İleri seviye:** Zikir · Meal · Ezber tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
 - Seviye ve bölüm kaydedilir; uygulama kaldığı yerden açılır.
 
 ## Yapı

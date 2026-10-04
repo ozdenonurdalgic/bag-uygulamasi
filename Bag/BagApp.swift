@@ -65,23 +65,49 @@ struct BagKok: View {
     }
 }
 
-/// İleri seviye: üstte yalnız simgelerden oluşan ince bölüm şeridi, altında seçili bölümün kendi ekranları.
-/// Şerit üstte durur ki bölümlerin kendi alt sekme çubuklarıyla üst üste binmesin.
+/// İleri seviye: seçili bölüm tam ekran. Bölüm değiştirmek için sağ kenarda ince bir tutamak
+/// var; dokununca ya da sola çekince Kontrol Merkezi gibi küçük bir panel açılır.
+/// (Sağ üst köşeden aşağı çekme iOS'un kendi Kontrol Merkezi'ne ait, o yüzden kenar.)
 private struct IleriSeviye: View {
     @Binding var bolum: Bolum
     let temeleDon: () -> Void
+    @State private var panelAcik = false
     @State private var temelSor = false
 
+    /// Bağ'ın simgesindeki yeşil; modüllerin kendi vurgu renklerine karışmasın diye ayrı.
+    private static let bagYesili = Color(red: 0.118, green: 0.478, blue: 0.353)
+
     var body: some View {
-        Group {
-            switch bolum {
-            case .zikir: ZikirModulu()
-            case .meal: MealModulu()
-            case .ezber: EzberModulu()
+        GeometryReader { g in
+            ZStack(alignment: .topTrailing) {
+                Group {
+                    switch bolum {
+                    case .zikir: ZikirModulu()
+                    case .meal: MealModulu()
+                    case .ezber: EzberModulu()
+                    }
+                }
+                .id(bolum)
+
+                if panelAcik {
+                    Color.black.opacity(0.18)
+                        .ignoresSafeArea()
+                        .onTapGesture { kapat() }
+                        .transition(.opacity)
+                }
+
+                Group {
+                    if panelAcik {
+                        panel.transition(.move(edge: .trailing).combined(with: .opacity))
+                    } else {
+                        tutamak.transition(.opacity)
+                    }
+                }
+                .padding(.top, g.size.height * 0.32)
             }
         }
-        .id(bolum)
-        .safeAreaInset(edge: .top, spacing: 0) { serit }
+        .sensoryFeedback(.selection, trigger: bolum)
+        .sensoryFeedback(.impact(weight: .light), trigger: panelAcik)
         .confirmationDialog("Temel seviyeye dönülsün mü?", isPresented: $temelSor, titleVisibility: .visible) {
             Button("Temel seviyeye dön", action: temeleDon)
         } message: {
@@ -89,43 +115,66 @@ private struct IleriSeviye: View {
         }
     }
 
-    private var serit: some View {
-        HStack(spacing: 6) {
+    /// Kenardaki ince çizgi; dokunma alanı görünenden geniş.
+    private var tutamak: some View {
+        Capsule()
+            .fill(.secondary.opacity(0.55))
+            .frame(width: 5, height: 46)
+            .padding(.leading, 18)
+            .padding(.trailing, 3)
+            .padding(.vertical, 16)
+            .contentShape(Rectangle())
+            .onTapGesture { ac() }
+            .gesture(DragGesture(minimumDistance: 10).onEnded { d in
+                if d.translation.width < -15 { ac() }
+            })
+            .accessibilityLabel("Bölümler")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { ac() }
+    }
+
+    private var panel: some View {
+        VStack(spacing: 12) {
             ForEach(Bolum.allCases) { b in
                 Button {
-                    withAnimation(.snappy(duration: 0.25)) { bolum = b }
+                    bolum = b
+                    kapat()
                 } label: {
                     Image(systemName: b.simge)
-                        .font(.body.weight(b == bolum ? .semibold : .regular))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .frame(maxWidth: .infinity)
-                        .background {
-                            if b == bolum { Capsule().fill(.tint.opacity(0.18)) }
-                        }
-                        .contentShape(Capsule())
+                        .font(.title2.weight(.medium))
+                        .frame(width: 58, height: 58)
+                        .foregroundStyle(b == bolum ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+                        .background(Circle().fill(b == bolum ? AnyShapeStyle(Self.bagYesili) : AnyShapeStyle(.thinMaterial)))
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(b == bolum ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 .accessibilityLabel(b.ad)
                 .accessibilityAddTraits(b == bolum ? .isSelected : [])
             }
-            Menu {
-                Button("Temel seviyeye dön", systemImage: "arrow.down.backward.circle") { temelSor = true }
+            Divider().frame(width: 40)
+            Button {
+                kapat()
+                temelSor = true
             } label: {
-                Image(systemName: "ellipsis.circle")
-                    .font(.title3)
+                Image(systemName: "arrow.down.backward")
+                    .font(.body.weight(.medium))
+                    .frame(width: 44, height: 44)
                     .foregroundStyle(.secondary)
-                    .frame(width: 36, height: 36)
-                    .contentShape(Rectangle())
+                    .background(Circle().fill(.thinMaterial))
             }
-            .accessibilityLabel("Seviye")
+            .buttonStyle(.plain)
+            .accessibilityLabel("Temel seviyeye dön")
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(.bar)
-        .sensoryFeedback(.selection, trigger: bolum)
+        .padding(12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .shadow(color: .black.opacity(0.15), radius: 16, y: 6)
+        .padding(.trailing, 10)
+        .gesture(DragGesture(minimumDistance: 10).onEnded { d in
+            if d.translation.width > 20 { kapat() }
+        })
     }
+
+    private func ac() { withAnimation(.spring(duration: 0.35)) { panelAcik = true } }
+    private func kapat() { withAnimation(.spring(duration: 0.3)) { panelAcik = false } }
 }
 
 /// Temelden ileri seviyeye geçerken kısa açıklama.
