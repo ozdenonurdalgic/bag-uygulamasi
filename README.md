@@ -1,0 +1,27 @@
+# Bağ
+
+Namaz, Zikir, Kelime Meal ve Ezber uygulamalarının tek çatısı. Yalnız iOS (18+).
+
+- **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
+- **İleri seviye:** Zikir · Meal · Ezber; üstteki şeritten geçilir, `…` menüsünden temele dönülür.
+- Seviye ve bölüm kaydedilir; uygulama kaldığı yerden açılır.
+
+## Yapı
+Her uygulama kendi reposunda kalır; `project.yml` onların kaynağını framework olarak derler
+(NamazKit, ZikirKit, MealKit, EzberKit). Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
+`Moduller/*/…Modulu.swift` her modülün tek açık (public) giriş ekranıdır.
+
+Modül kodunda iki kural:
+- Kaynak dosyaları `Bundle.main` ile değil modülün kendi sınıfının paketiyle yüklenir
+  (`Bundle(for: ZikirDepo.self)` gibi), yoksa Bağ'ın içinde bulunamaz.
+- Ayarlar Bağ'da modüle özel dosyadadır (`bag.namaz`, `bag.meal`, `bag.ezber`); `@AppStorage` bunu
+  `.defaultAppStorage` ile kendiliğinden kullanır. `UserDefaults.standard`'a doğrudan yazılmaz.
+
+## Derleme
+`bash derle.sh` — xcodegen + derleme + "Akşam"a yükleme. Dört uygulama tek başına da derlenmeye devam eder.
+
+## Eski uygulamalardan veri taşıma
+Telefonun kilidi açıkken:
+1. `bash arac/veri_tasi.sh al` — dört uygulamanın verisi `yedek/<tarih>/` altına (eski uygulamalara dokunmaz).
+2. Telefonda yer aç (ücretsiz profil en fazla 3 uygulama), `bash derle.sh` ile Bağ'ı yükle.
+3. `bash arac/veri_tasi.sh ver` — yedek Bağ'a yüklenir; Bağ'ı yeniden aç.

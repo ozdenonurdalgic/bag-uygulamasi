@@ -1,0 +1,76 @@
+name: Bag
+options:
+  bundleIdPrefix: com.ozden
+  deploymentTarget: { iOS: "18.0" }
+settings:
+  base:
+    DEVELOPMENT_TEAM: VS255B42JB
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+
+# Her uygulama kendi reposunda yaşar; Bağ onların kaynağını doğrudan derler.
+# Aynı adlı tipler (Tema, Sure, Veri…) modül sınırında ayrışır.
+targetTemplates:
+  Modul:
+    type: framework
+    platform: iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+
+targets:
+  Bag:
+    type: application
+    platform: iOS
+    sources: [Bag]
+    dependencies:
+      - target: NamazKit
+      - target: ZikirKit
+      - target: MealKit
+      - target: EzberKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Bag/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Bağ
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+
+  NamazKit:
+    templates: [Modul]
+    sources:
+      - path: ../namaz-uygulamasi/Namaz
+        excludes: [NamazApp.swift, Assets.xcassets]
+      - Moduller/NamazKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.namazkit } }
+
+  ZikirKit:
+    templates: [Modul]
+    sources:
+      - path: ../zikir-uygulamasi/Zikir
+        excludes: [ZikirApp.swift, Info.plist]
+      - Moduller/ZikirKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.zikirkit } }
+
+  MealKit:
+    templates: [Modul]
+    sources:
+      - path: ../kelime-meal-uygulamasi/KelimeMeal
+        excludes: [KelimeMealApp.swift, Assets.xcassets]
+      - Moduller/MealKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.mealkit } }
+
+  EzberKit:
+    templates: [Modul]
+    sources:
+      - path: ../ezber-uygulamasi/Ezber
+        excludes: [EzberApp.swift, Assets.xcassets]
+      - Moduller/EzberKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ezberkit } }
