@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import NamazKit
 import ZikirKit
 import MealKit
@@ -7,6 +8,11 @@ import EzberKit
 @main
 struct BagApp: App {
     @Environment(\.scenePhase) private var evre
+
+    init() {
+        // Ayet bildirimine dokununca Meal'de o ayet açılır; ön plandayken de bildirim görünür.
+        UNUserNotificationCenter.current().delegate = AyetBildirimi.temsilci
+    }
 
     var body: some Scene {
         WindowGroup { BagKok() }
@@ -55,6 +61,13 @@ struct BagKok: View {
                 NamazModulu(ileriAc: { ileriSor = true })
             case .ileri:
                 IleriSeviye(bolum: $bolum) { gec(.temel) }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AyetBildirimi.acilacak)) { _ in
+            ileriSor = false
+            withAnimation(.easeInOut(duration: 0.3)) {
+                seviye = .ileri
+                bolum = .meal
             }
         }
         .sheet(isPresented: $ileriSor) {
