@@ -6,8 +6,12 @@ import EzberKit
 
 @main
 struct BagApp: App {
+    @Environment(\.scenePhase) private var evre
+
     var body: some Scene {
         WindowGroup { BagKok() }
+            // Rastgele ayet bildirimi zinciri uygulama her öne geldiğinde tamamlanır.
+            .onChange(of: evre) { _, yeni in if yeni == .active { AyetBildirimi.tazele() } }
     }
 }
 
