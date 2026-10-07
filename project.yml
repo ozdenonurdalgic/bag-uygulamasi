@@ -30,6 +30,7 @@ targets:
       - target: ZikirKit
       - target: MealKit
       - target: EzberKit
+      - target: EsmaKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag
@@ -74,3 +75,11 @@ targets:
         excludes: [EzberApp.swift, Assets.xcassets]
       - Moduller/EzberKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ezberkit } }
+
+  EsmaKit:
+    templates: [Modul]
+    sources:
+      - path: ../esma-uygulamasi/Esma
+        excludes: [EsmaApp.swift]
+      - Moduller/EsmaKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.esmakit } }
