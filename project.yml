@@ -31,6 +31,7 @@ targets:
       - target: MealKit
       - target: EzberKit
       - target: EsmaKit
+      - target: OkumaKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag
@@ -83,3 +84,11 @@ targets:
         excludes: [EsmaApp.swift]
       - Moduller/EsmaKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.esmakit } }
+
+  OkumaKit:
+    templates: [Modul]
+    sources:
+      - path: ../okuma-uygulamasi/Okuma
+        excludes: [OkumaApp.swift]
+      - Moduller/OkumaKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.okumakit } }
