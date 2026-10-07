@@ -1,5 +1,5 @@
 #!/bin/bash
-# Derler, "Akşam"a yükler ve çalıştırır. Ekrana yalnız ilk hatayı basar.
+# Derler, "Akşam"a (ya da CIHAZ=ad) yükler ve çalıştırır. Ekrana yalnız ilk hatayı basar.
 set -o pipefail
 cd "$(dirname "$0")"
 CIHAZ="${CIHAZ:-Akşam}"
@@ -11,4 +11,4 @@ xcodebuild -project Bag.xcodeproj -scheme Bag -destination "id=$KIMLIK" -derived
   -allowProvisioningUpdates build > build/son.log 2>&1 || { grep -m1 "error:" build/son.log || tail -5 build/son.log; exit 1; }
 APP=build/Build/Products/Debug-iphoneos/Bag.app
 xcrun devicectl device install app --device "$KIMLIK" "$APP" >/dev/null && \
-xcrun devicectl device process launch --device "$KIMLIK" com.ozden.bag >/dev/null && echo "Akşam'da çalışıyor."
+xcrun devicectl device process launch --device "$KIMLIK" com.ozden.bag >/dev/null && echo "$CIHAZ cihazında çalışıyor."
