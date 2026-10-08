@@ -65,7 +65,7 @@ targets:
     templates: [Modul]
     sources:
       - path: ../kelime-meal-uygulamasi/KelimeMeal
-        excludes: [KelimeMealApp.swift, Assets.xcassets]
+        excludes: [KelimeMealApp.swift, Assets.xcassets, Ses]  # meal sesi kapalı (MealOkuyucu.etkin)
       - Moduller/MealKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.mealkit } }
 
