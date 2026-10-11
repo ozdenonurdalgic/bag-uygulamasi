@@ -49,12 +49,10 @@ private struct KisayolGorunum: View {
                 Image(systemName: "location.north.fill").font(.title2.weight(.semibold))
             }
         } else {
-            VStack(spacing: 10) {
-                Image(systemName: "location.north.circle.fill")
-                    .font(.system(size: 56, weight: .semibold))
-                Text("Kıble").font(.headline)
-            }
-            .foregroundStyle(.white)
+            Image(systemName: "location.north.circle.fill")
+                .font(.system(size: 76, weight: .semibold))
+                .foregroundStyle(.white)
+                .accessibilityLabel("Kıble")
         }
     }
 }
