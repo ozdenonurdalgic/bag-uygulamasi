@@ -24,36 +24,68 @@ struct KibleKontrol: ControlWidget {
     }
 }
 
-/// Ana ekran ve kilit ekranı kısayolu: dokununca `bag://kible` ile tam ekran pusula açılır.
-/// Widget pusulaya erişemediği için ok sabittir; canlı ok uygulamada.
+/// Ana ekran: kıble ve bütün bölümlerin kısayolları. Kilit ekranı (yuvarlak): yalnız kıble.
+/// Widget pusulaya erişemez; ok sabittir, canlı ok uygulamada açılır.
 struct KibleKisayolu: Widget {
+    static let yesil = Color(red: 0.118, green: 0.478, blue: 0.353)
+
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "com.ozden.bag.kible.kisayol", provider: SabitZaman()) { _ in
             KisayolGorunum()
                 .widgetURL(URL(string: "bag://kible"))
-                .containerBackground(for: .widget) { Color(red: 0.118, green: 0.478, blue: 0.353) }
+                .containerBackground(for: .widget) { Self.yesil }
         }
-        .configurationDisplayName("Kıble")
-        .description("Dokununca kıble pusulasını açar.")
-        .supportedFamilies([.systemSmall, .accessoryCircular])
+        .configurationDisplayName("Bağ")
+        .description("Kıble ve bölümlere tek dokunuşla.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular])
     }
 }
 
 private struct KisayolGorunum: View {
     @Environment(\.widgetFamily) private var aile
+    private let bolumler: [KisayolHedef] = [.namaz, .zikir, .meal, .ezber, .esma, .okuma]
 
     var body: some View {
-        if aile == .accessoryCircular {
+        switch aile {
+        case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
                 Image(systemName: "location.north.fill").font(.title2.weight(.semibold))
             }
-        } else {
-            Image(systemName: "location.north.circle.fill")
-                .font(.system(size: 76, weight: .semibold))
-                .foregroundStyle(.white)
-                .accessibilityLabel("Kıble")
+        case .systemMedium:
+            HStack(spacing: 12) {
+                dugme(.kible, boy: 64).frame(maxWidth: .infinity, maxHeight: .infinity)
+                izgara
+            }
+        default:
+            VStack(spacing: 6) {
+                dugme(.kible, boy: 30).frame(maxWidth: .infinity, maxHeight: .infinity)
+                izgara
+            }
         }
+    }
+
+    private var izgara: some View {
+        Grid(horizontalSpacing: 6, verticalSpacing: 6) {
+            ForEach(0..<2, id: \.self) { r in
+                GridRow {
+                    ForEach(bolumler[(r * 3)..<(r * 3 + 3)], id: \.self) { dugme($0, boy: 17) }
+                }
+            }
+        }
+    }
+
+    private func dugme(_ h: KisayolHedef, boy: CGFloat) -> some View {
+        Button(intent: BagiAc(h)) {
+            Image(systemName: h.simge)
+                .font(.system(size: boy, weight: .semibold))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(.white.opacity(h == .kible ? 0 : 0.14), in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.white)
+        .accessibilityLabel(Text(KisayolHedef.caseDisplayRepresentations[h]?.title ?? ""))
     }
 }
 
