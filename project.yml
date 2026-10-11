@@ -24,7 +24,7 @@ targets:
   Bag:
     type: application
     platform: iOS
-    sources: [Bag]
+    sources: [Bag, Ortak]
     dependencies:
       - target: NamazKit
       - target: ZikirKit
@@ -36,6 +36,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Bag/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Bağ
@@ -51,7 +52,7 @@ targets:
   KibleKontrol:
     type: app-extension
     platform: iOS
-    sources: [KibleKontrol]
+    sources: [KibleKontrol, Ortak]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.kible

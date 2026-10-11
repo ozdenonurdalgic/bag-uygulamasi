@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 /// Kontrol Merkezi ve kilit ekranı düğmesi. Widget pusulaya erişemediği için canlı ok
-/// gösteremez; dokununca Bağ'da tam ekran kıble pusulası açılır (`bag://kible`).
+/// gösteremez; dokununca Bağ'da tam ekran kıble pusulası açılır (eylem: Ortak/KibleyiAc.swift).
 @main
 struct KibleKontrolPaketi: WidgetBundle {
     var body: some Widget { KibleKontrol() }
@@ -18,13 +18,5 @@ struct KibleKontrol: ControlWidget {
         }
         .displayName("Kıble")
         .description("Kıble pusulasını açar.")
-    }
-}
-
-struct KibleyiAc: AppIntent {
-    static var title: LocalizedStringResource = "Kıbleyi aç"
-
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(URL(string: "bag://kible")!))
     }
 }
