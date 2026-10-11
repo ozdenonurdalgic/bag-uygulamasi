@@ -19,7 +19,9 @@ struct BagApp: App {
     var body: some Scene {
         WindowGroup {
             // Kıble oku her ekranın (tam ekran zen/metronom dahil) üstünde, ayrı pencerede.
-            BagKok().onAppear { KibleKatmani.kur() }
+            BagKok()
+                .onAppear { KibleKatmani.kur() }
+                .onOpenURL { u in if u.host == "kible" { KibleKatmani.tamEkranAc() } }
         }
             // Rastgele ayet bildirimi zinciri uygulama her öne geldiğinde tamamlanır.
             .onChange(of: evre) { _, yeni in if yeni == .active { AyetBildirimi.tazele() } }

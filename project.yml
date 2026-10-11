@@ -32,6 +32,7 @@ targets:
       - target: EzberKit
       - target: EsmaKit
       - target: OkumaKit
+      - target: KibleKontrol
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag
@@ -42,6 +43,22 @@ targets:
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak için konumun kullanılır; hiçbir yere gönderilmez."
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+
+  # Kontrol Merkezi / kilit ekranı kıble düğmesi.
+  KibleKontrol:
+    type: app-extension
+    platform: iOS
+    sources: [KibleKontrol]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.kible
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: KibleKontrol/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Kıble
+        SKIP_INSTALL: YES
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"

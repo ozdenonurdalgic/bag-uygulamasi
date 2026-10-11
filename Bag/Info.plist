@@ -9,6 +9,18 @@
 	<array>
 		<string>tr</string>
 	</array>
+	<!-- bag://kible: Kontrol Merkezi düğmesi tam ekran kıble pusulasını açar. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.ozden.bag</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bag</string>
+			</array>
+		</dict>
+	</array>
 	<!-- Zikir'in metronomu kilit ekranında sürebilsin diye (zikir-uygulamasi/Zikir/Depo/ArkaPlanRitim.swift). -->
 	<key>UIBackgroundModes</key>
 	<array>
