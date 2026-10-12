@@ -7,6 +7,7 @@ import EzberKit
 import EsmaKit
 import OkumaKit
 import IkiMealKit
+import AnlamKit
 
 @main
 struct BagApp: App {
@@ -36,7 +37,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, ezber, esma, okuma
+    case zikir, meal, mealler, anlam, ezber, esma, okuma
     var id: String { rawValue }
 
     var ad: String {
@@ -44,6 +45,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .zikir: "Zikir"
         case .meal: "Meal"
         case .mealler: "Mealler"
+        case .anlam: "Anlamıyla"
         case .ezber: "Ezber"
         case .esma: "Esmâ"
         case .okuma: "Okuma"
@@ -55,6 +57,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .zikir: "circle.circle"
         case .meal: "book"
         case .mealler: "book.pages"
+        case .anlam: "heart.text.square"
         case .ezber: "brain.head.profile"
         case .esma: "sparkles"
         case .okuma: "character.book.closed"
@@ -116,6 +119,7 @@ private struct IleriSeviye: View {
                     case .zikir: ZikirModulu()
                     case .meal: MealModulu()
                     case .mealler: IkiMealModulu()
+                    case .anlam: AnlamModulu()
                     case .ezber: EzberModulu()
                     case .esma: EsmaModulu()
                     case .okuma: OkumaModulu()

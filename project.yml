@@ -33,6 +33,7 @@ targets:
       - target: EsmaKit
       - target: OkumaKit
       - target: IkiMealKit
+      - target: AnlamKit
       - target: KibleKontrol
     settings:
       base:
@@ -42,6 +43,7 @@ targets:
         INFOPLIST_FILE: Bag/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Bağ
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Anlam bölümünde okurken hangi kelimeleri tanıdığını göstermek için."
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek için; kayıtlar yalnız telefonda kalır."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak için konumun kullanılır; hiçbir yere gönderilmez."
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
@@ -127,3 +129,11 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ikimealkit
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
+
+  AnlamKit:
+    templates: [Modul]
+    sources:
+      - path: ../anlam-uygulamasi/Anlam
+        excludes: [AnlamApp.swift]
+      - Moduller/AnlamKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.anlamkit } }

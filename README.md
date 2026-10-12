@@ -3,12 +3,12 @@
 Namaz, Zikir, Kelime Meal ve Ezber uygulamalarının tek çatısı. Yalnız iOS (18+).
 
 - **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
-- **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Ezber · Esmâ · Okuma tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
+- **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Anlamıyla (namazda okunanlar) · Ezber · Esmâ · Okuma tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
 - Seviye, bölüm, her modülün sekmesi ve açık alt ekranı kaydedilir; uygulama kaldığı yerden açılır.
 
 ## Yapı
 Her uygulama kendi reposunda kalır; `project.yml` onların kaynağını framework olarak derler
-(NamazKit, ZikirKit, MealKit, IkiMealKit, EzberKit, EsmaKit, OkumaKit). Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
+(NamazKit, ZikirKit, MealKit, IkiMealKit, AnlamKit, EzberKit, EsmaKit, OkumaKit). Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
 `Moduller/*/…Modulu.swift` her modülün tek açık (public) giriş ekranıdır.
 
 Modül kodunda iki kural:
