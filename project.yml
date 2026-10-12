@@ -42,6 +42,7 @@ targets:
         INFOPLIST_FILE: Bag/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Bağ
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek için; kayıtlar yalnız telefonda kalır."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak için konumun kullanılır; hiçbir yere gönderilmez."
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
