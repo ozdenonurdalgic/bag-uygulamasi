@@ -32,6 +32,7 @@ targets:
       - target: EzberKit
       - target: EsmaKit
       - target: OkumaKit
+      - target: IkiMealKit
       - target: KibleKontrol
     settings:
       base:
@@ -111,3 +112,11 @@ targets:
         excludes: [OkumaApp.swift]
       - Moduller/OkumaKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.okumakit } }
+
+  IkiMealKit:
+    templates: [Modul]
+    sources:
+      - path: ../iki-meal-uygulamasi/IkiMeal
+        excludes: [IkiMealApp.swift]
+      - Moduller/IkiMealKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ikimealkit } }

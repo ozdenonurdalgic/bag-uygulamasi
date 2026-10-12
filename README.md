@@ -3,18 +3,18 @@
 Namaz, Zikir, Kelime Meal ve Ezber uygulamalarının tek çatısı. Yalnız iOS (18+).
 
 - **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
-- **İleri seviye:** Zikir · Meal · Ezber tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
+- **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Ezber · Esmâ · Okuma tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
 - Seviye, bölüm, her modülün sekmesi ve açık alt ekranı kaydedilir; uygulama kaldığı yerden açılır.
 
 ## Yapı
 Her uygulama kendi reposunda kalır; `project.yml` onların kaynağını framework olarak derler
-(NamazKit, ZikirKit, MealKit, EzberKit). Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
+(NamazKit, ZikirKit, MealKit, IkiMealKit, EzberKit, EsmaKit, OkumaKit). Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
 `Moduller/*/…Modulu.swift` her modülün tek açık (public) giriş ekranıdır.
 
 Modül kodunda iki kural:
 - Kaynak dosyaları `Bundle.main` ile değil modülün kendi sınıfının paketiyle yüklenir
   (`Bundle(for: ZikirDepo.self)` gibi), yoksa Bağ'ın içinde bulunamaz.
-- Ayarlar Bağ'da modüle özel dosyadadır (`bag.namaz`, `bag.meal`, `bag.ezber`); `@AppStorage` bunu
+- Ayarlar Bağ'da modüle özel dosyadadır (`bag.namaz`, `bag.meal`, `bag.ikimeal`, `bag.ezber`…); `@AppStorage` bunu
   `.defaultAppStorage` ile kendiliğinden kullanır. `UserDefaults.standard`'a doğrudan yazılmaz.
 
 ## Derleme
