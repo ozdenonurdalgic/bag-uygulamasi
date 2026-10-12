@@ -119,4 +119,10 @@ targets:
       - path: ../iki-meal-uygulamasi/IkiMeal
         excludes: [IkiMealApp.swift]
       - Moduller/IkiMealKit
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ikimealkit } }
+    # Kıble yönü Zikir'in pusulasından (KibleKaynagi.swift).
+    dependencies:
+      - target: ZikirKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ikimealkit
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
