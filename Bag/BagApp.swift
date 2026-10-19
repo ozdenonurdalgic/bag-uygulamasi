@@ -12,6 +12,8 @@ import AnlamKit
 @main
 struct BagApp: App {
     @Environment(\.scenePhase) private var evre
+    // Yalnız Mealler'in okuma ekranı yan döner.
+    @UIApplicationDelegateAdaptor(YonTemsilcisi.self) private var temsilci
 
     init() {
         // Ayet bildirimine dokununca Meal'de o ayet açılır; ön plandayken de bildirim görünür.

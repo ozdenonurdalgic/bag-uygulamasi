@@ -46,7 +46,7 @@ targets:
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Anlam bölümünde okurken hangi kelimeleri tanıdığını göstermek için."
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek için; kayıtlar yalnız telefonda kalır."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak için konumun kullanılır; hiçbir yere gönderilmez."
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "0.1"
