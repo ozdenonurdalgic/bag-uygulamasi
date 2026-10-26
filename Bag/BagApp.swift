@@ -8,6 +8,7 @@ import EsmaKit
 import OkumaKit
 import IkiMealKit
 import AnlamKit
+import GokyuzuKit
 
 @main
 struct BagApp: App {
@@ -39,7 +40,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, anlam, ezber, esma, okuma
+    case zikir, meal, mealler, anlam, ezber, esma, okuma, gokyuzu
     var id: String { rawValue }
 
     var ad: String {
@@ -51,6 +52,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .ezber: "Ezber"
         case .esma: "Esmâ"
         case .okuma: "Okuma"
+        case .gokyuzu: "Gökyüzü"
         }
     }
 
@@ -63,6 +65,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .ezber: "brain.head.profile"
         case .esma: "sparkles"
         case .okuma: "character.book.closed"
+        case .gokyuzu: "moon.stars"
         }
     }
 }
@@ -125,6 +128,7 @@ private struct IleriSeviye: View {
                     case .ezber: EzberModulu()
                     case .esma: EsmaModulu()
                     case .okuma: OkumaModulu()
+                    case .gokyuzu: GokyuzuModulu()
                     }
                 }
                 .id(bolum)
@@ -143,7 +147,8 @@ private struct IleriSeviye: View {
                         tutamak.transition(.opacity)
                     }
                 }
-                .padding(.top, g.size.height * 0.32)
+                // Panel sekiz bölümle uzadı; açıkken biraz yukarıdan başlar ki alta taşmasın.
+                .padding(.top, g.size.height * (panelAcik ? 0.2 : 0.32))
             }
         }
         .sensoryFeedback(.selection, trigger: bolum)
