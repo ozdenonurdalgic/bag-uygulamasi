@@ -48,7 +48,7 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek için; kayıtlar yalnız telefonda kalır."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak ve gökyüzünü bulunduğun yerden görüldüğü gibi çizmek için konumun kullanılır; hiçbir yere gönderilmez."
         INFOPLIST_KEY_NSMotionUsageDescription: "Gökyüzü bölümünde telefonu tuttuğun yöndeki gökyüzünü göstermek için."
-        INFOPLIST_KEY_NSCameraUsageDescription: "Gökyüzü bölümünde Güneş sistemini masana yerleştirip kamerada göstermek için. Görüntü yalnız sen Orion videosu çektiğinde, telefonunda kaydedilir."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Gökyüzü bölümünde Güneş sistemini masana yerleştirip kamerada göstermek için. Görüntü yalnız sen Orion videosu çektiğinde, telefonunda kaydedilir. Meallerde gözle geçiş açıkken ön kamera yalnız bakış yönünü ölçer, görüntü saklanmaz."
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Orion videosunu fotoğraflarına kaydetmek için."
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
