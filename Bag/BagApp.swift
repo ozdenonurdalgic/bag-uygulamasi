@@ -9,6 +9,7 @@ import OkumaKit
 import IkiMealKit
 import AnlamKit
 import GokyuzuKit
+import FirasetKit
 
 @main
 struct BagApp: App {
@@ -40,7 +41,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, anlam, ezber, esma, okuma, gokyuzu
+    case zikir, meal, mealler, anlam, ezber, esma, okuma, gokyuzu, firaset
     var id: String { rawValue }
 
     var ad: String {
@@ -53,6 +54,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .esma: "Esmâ"
         case .okuma: "Okuma"
         case .gokyuzu: "Gökyüzü"
+        case .firaset: "Firâset"
         }
     }
 
@@ -66,6 +68,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .esma: "sparkles"
         case .okuma: "character.book.closed"
         case .gokyuzu: "moon.stars"
+        case .firaset: "eye"
         }
     }
 }
@@ -129,6 +132,7 @@ private struct IleriSeviye: View {
                     case .esma: EsmaModulu()
                     case .okuma: OkumaModulu()
                     case .gokyuzu: GokyuzuModulu()
+                    case .firaset: FirasetModulu()
                     }
                 }
                 .id(bolum)
@@ -147,8 +151,8 @@ private struct IleriSeviye: View {
                         tutamak.transition(.opacity)
                     }
                 }
-                // Panel sekiz bölümle uzadı; açıkken biraz yukarıdan başlar ki alta taşmasın.
-                .padding(.top, g.size.height * (panelAcik ? 0.2 : 0.32))
+                // Panel dokuz bölümle uzadı; açıkken yukarıdan başlar ki alta taşmasın.
+                .padding(.top, g.size.height * (panelAcik ? 0.1 : 0.32))
             }
         }
         .sensoryFeedback(.selection, trigger: bolum)

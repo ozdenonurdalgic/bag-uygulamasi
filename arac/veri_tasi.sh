@@ -20,6 +20,8 @@ ESLER=(
   "com.ozden.kelimemeal|Library/Preferences/com.ozden.kelimemeal.plist|Library/Preferences/bag.meal.plist"
   "com.ozden.ezber|Documents/ezber.json|Documents/ezber.json"
   "com.ozden.ezber|Library/Preferences/com.ozden.ezber.plist|Library/Preferences/bag.ezber.plist"
+  # Firâset'in dosyaları (hedefler, oturumlar…) bu betikle değil, ~/fikir-gelistirme/araclar/esitle.py ile gelir.
+  "com.ozden.firaset|Library/Preferences/com.ozden.firaset.plist|Library/Preferences/bag.firaset.plist"
 )
 
 al() {

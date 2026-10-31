@@ -35,6 +35,7 @@ targets:
       - target: IkiMealKit
       - target: AnlamKit
       - target: GokyuzuKit
+      - target: FirasetKit
       - target: KibleKontrol
     settings:
       base:
@@ -149,3 +150,17 @@ targets:
         excludes: [GokyuzuApp.swift]
       - Moduller/GokyuzuKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.gokyuzukit } }
+
+  # Firâset kendi deposunda (~/fikir-gelistirme); web sürümüyle aynı yer listesini paketler.
+  FirasetKit:
+    templates: [Modul]
+    sources:
+      - path: ../../fikir-gelistirme/ios/Firaset
+        excludes: [FirasetApp.swift]
+      - path: ../../fikir-gelistirme/veri/poi.json
+        buildPhase: resources
+      - Moduller/FirasetKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.firasetkit
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
