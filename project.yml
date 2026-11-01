@@ -25,6 +25,11 @@ targets:
     type: application
     platform: iOS
     sources: [Bag, Ortak]
+    # Seçili şehir uygulama ile widget arasında bu grupta paylaşılır.
+    entitlements:
+      path: Bag/Bag.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.ozden.bag]
     dependencies:
       - target: NamazKit
       - target: ZikirKit
@@ -61,7 +66,14 @@ targets:
   KibleKontrol:
     type: app-extension
     platform: iOS
-    sources: [KibleKontrol, Ortak]
+    sources:
+      - KibleKontrol
+      - Ortak
+      - ../namaz-uygulamasi/Namaz/Model/NamazVakti.swift
+    entitlements:
+      path: KibleKontrol/KibleKontrol.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.ozden.bag]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.kible

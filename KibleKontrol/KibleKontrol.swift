@@ -9,6 +9,7 @@ struct KibleKontrolPaketi: WidgetBundle {
     var body: some Widget {
         KibleKontrol()
         KibleKisayolu()
+        VakitWidget()
     }
 }
 

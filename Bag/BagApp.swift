@@ -27,7 +27,15 @@ struct BagApp: App {
             // Kıble oku her ekranın (tam ekran zen/metronom dahil) üstünde, ayrı pencerede.
             BagKok()
                 .onAppear { KibleKatmani.kur() }
-                .onOpenURL { u in if u.host == "kible" { KibleKatmani.tamEkranAc() } }
+                .onOpenURL { u in
+                    if u.host == "kible" { KibleKatmani.tamEkranAc() }
+                    // Vakit widget'ı: temel seviyede Namaz sekmesine döner.
+                    if u.host == "vakit" {
+                        KibleKatmani.tamEkranKapat()
+                        UserDefaults.standard.set("temel", forKey: "bag.seviye")
+                        UserDefaults(suiteName: "bag.namaz")?.set(0, forKey: "sekme")
+                    }
+                }
         }
             // Rastgele ayet bildirimi zinciri uygulama her öne geldiğinde tamamlanır.
             .onChange(of: evre) { _, yeni in if yeni == .active { AyetBildirimi.tazele() } }

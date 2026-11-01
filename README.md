@@ -4,6 +4,7 @@ Namaz, Zikir, Kelime Meal, Ezber ve Firâset uygulamalarının tek çatısı. Ya
 
 - **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
 - **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Anlamıyla (namazda okunanlar) · Ezber · Esmâ · Okuma · Gökyüzü · Firâset tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
+- Namaz vakitleri: Namaz ekranının başındaki karttan şehir seçilir (Tuzla / Bartın); aynı şehir "Namaz vakitleri" widget'ında görünür (App Group `group.com.ozden.bag`).
 - Seviye, bölüm, her modülün sekmesi ve açık alt ekranı kaydedilir; uygulama kaldığı yerden açılır.
 
 ## Yapı
