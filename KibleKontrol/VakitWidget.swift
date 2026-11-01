@@ -10,7 +10,7 @@ struct VakitWidget: Widget {
         StaticConfiguration(kind: "com.ozden.bag.vakit", provider: VakitSaglayici()) { g in
             VakitGorunum(giris: g)
                 .widgetURL(URL(string: "bag://vakit"))
-                .containerBackground(for: .widget) { Color(.systemBackground) }
+                .containerBackground(for: .widget) { KibleKisayolu.yesil }
         }
         .configurationDisplayName("Namaz vakitleri")
         .description("Sıradaki vakte kalan süre ve günün vakitleri.")
@@ -38,7 +38,7 @@ struct VakitGiris: TimelineEntry {
 }
 
 struct VakitSaglayici: TimelineProvider {
-    func placeholder(in context: Context) -> VakitGiris { VakitGiris(.now, .tuzla) }
+    func placeholder(in context: Context) -> VakitGiris { VakitGiris(.now, .bartin) }
     func getSnapshot(in context: Context, completion: @escaping (VakitGiris) -> Void) {
         completion(VakitGiris(.now, VakitAyari.sehir))
     }
@@ -99,7 +99,7 @@ private struct VakitGorunum: View {
                         .lineLimit(1).minimumScaleFactor(0.6)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
-                        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .frame(maxWidth: .infinity)
 
@@ -110,7 +110,7 @@ private struct VakitGorunum: View {
                         .font(.system(size: 15))
                     (Text(giris.sonrakiSaat, style: .relative) + Text(" kaldı"))
                         .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.8))
                 }
                 .lineLimit(1).minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -128,12 +128,12 @@ private struct VakitGorunum: View {
                     .lineLimit(1).minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 5)
-                    .background(secili ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear),
+                    .background(secili ? AnyShapeStyle(.white.opacity(0.22)) : AnyShapeStyle(.clear),
                                 in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
             }
         }
-        .foregroundStyle(.primary)
+        .foregroundStyle(.white)
     }
 
     private var kilitEkrani: some View {
