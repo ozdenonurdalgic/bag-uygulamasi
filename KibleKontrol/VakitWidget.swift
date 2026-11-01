@@ -3,13 +3,13 @@ import WidgetKit
 
 /// Namaz vakitleri: tarih, sıradaki vakte geri sayım, şehir ve günün altı vakti.
 /// Şehir Bağ'da Namaz ekranındaki karttan seçilir (App Group: VakitAyari).
+/// Dokununca Bağ kaldığı yerden açılır (widgetURL yok).
 /// Geri sayım `Text(timerInterval:)` ile kendiliğinden işler; zaman çizelgesi yalnız vakit
 /// geçişlerinde yeni giriş açar.
 struct VakitWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "com.ozden.bag.vakit", provider: VakitSaglayici()) { g in
             VakitGorunum(giris: g)
-                .widgetURL(URL(string: "bag://vakit"))
                 .containerBackground(for: .widget) { KibleKisayolu.yesil }
         }
         .configurationDisplayName("Namaz vakitleri")
