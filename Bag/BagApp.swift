@@ -7,6 +7,7 @@ import EzberKit
 import EsmaKit
 import KitaplikKit
 import PeygamberlerKit
+import TecelliKit
 import OkumaKit
 import IkiMealKit
 import AnlamKit
@@ -43,7 +44,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, anlam, ezber, esma, okuma, kitaplik, peygamberler, gokyuzu, firaset
+    case zikir, meal, mealler, anlam, ezber, esma, tecelli, okuma, kitaplik, peygamberler, gokyuzu, firaset
     var id: String { rawValue }
 
     var ad: String {
@@ -54,6 +55,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .anlam: "Anlamıyla"
         case .ezber: "Ezber"
         case .esma: "Esmâ"
+        case .tecelli: "Tecelli"
         case .okuma: "Okuma"
         case .kitaplik: "Kitaplık"
         case .peygamberler: "Peygamberler"
@@ -70,6 +72,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .anlam: "heart.text.square"
         case .ezber: "brain.head.profile"
         case .esma: "sparkles"
+        case .tecelli: "moon.haze"
         case .okuma: "character.book.closed"
         case .kitaplik: "books.vertical"
         case .peygamberler: "hourglass"
@@ -138,6 +141,7 @@ private struct IleriSeviye: View {
                     case .anlam: AnlamModulu()
                     case .ezber: EzberModulu()
                     case .esma: EsmaModulu()
+                    case .tecelli: TecelliModulu()
                     case .okuma: OkumaModulu()
                     case .kitaplik: KitaplikModulu()
                     case .peygamberler: PeygamberlerModulu()

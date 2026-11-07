@@ -43,6 +43,7 @@ targets:
       - target: FirasetKit
       - target: KitaplikKit
       - target: PeygamberlerKit
+      - target: TecelliKit
       - target: KibleKontrol
     settings:
       base:
@@ -132,6 +133,13 @@ targets:
       - ../peygamberler-uygulamasi/Peygamberler
       - Moduller/PeygamberlerKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.peygamberlerkit } }
+
+  TecelliKit:
+    templates: [Modul]
+    sources:
+      - ../tecelli-uygulamasi/Tecelli
+      - Moduller/TecelliKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.tecellikit } }
 
   EsmaKit:
     templates: [Modul]
