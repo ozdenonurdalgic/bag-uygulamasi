@@ -42,6 +42,7 @@ targets:
       - target: GokyuzuKit
       - target: FirasetKit
       - target: KitaplikKit
+      - target: PeygamberlerKit
       - target: KibleKontrol
     settings:
       base:
@@ -124,6 +125,13 @@ targets:
       - ../kitaplik-uygulamasi/Kitaplik
       - Moduller/KitaplikKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.kitaplikkit } }
+
+  PeygamberlerKit:
+    templates: [Modul]
+    sources:
+      - ../peygamberler-uygulamasi/Peygamberler
+      - Moduller/PeygamberlerKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.peygamberlerkit } }
 
   EsmaKit:
     templates: [Modul]
