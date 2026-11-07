@@ -3,13 +3,13 @@
 Namaz, Zikir, Kelime Meal, Ezber ve Firâset uygulamalarının tek çatısı. Yalnız iOS (18+).
 
 - **Temel seviye:** yalnız Namaz. Namaz → Ayarlar → "İleri seviyeyi aç".
-- **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Anlamıyla (namazda okunanlar) · Ezber · Esmâ · Okuma · Gökyüzü · Firâset tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
+- **İleri seviye:** Zikir · Meal · Mealler (Elmalılı + Öztürk) · Anlamıyla (namazda okunanlar) · Ezber · Esmâ · Okuma · Kitaplık · Peygamberler · Gökyüzü · Firâset tam ekran. Sağ kenardaki ince tutamağa dokun ya da sola çek: bölüm paneli açılır; en alttaki ↙ temel seviyeye döner.
 - Namaz vakitleri: Namaz ekranının başındaki karttan şehir seçilir (Tuzla / Bartın); aynı şehir "Namaz vakitleri" widget'ında görünür (App Group `group.com.ozden.bag`).
 - Seviye, bölüm, her modülün sekmesi ve açık alt ekranı kaydedilir; uygulama kaldığı yerden açılır.
 
 ## Yapı
 Her uygulama kendi reposunda kalır; `project.yml` onların kaynağını framework olarak derler
-(NamazKit, ZikirKit, MealKit, IkiMealKit, AnlamKit, EzberKit, EsmaKit, OkumaKit, GokyuzuKit, FirasetKit).
+(NamazKit, ZikirKit, MealKit, IkiMealKit, AnlamKit, EzberKit, EsmaKit, OkumaKit, GokyuzuKit, FirasetKit, KitaplikKit, PeygamberlerKit).
 FirasetKit'in kaynağı `~/fikir-gelistirme/ios/Firaset`; dosyaları Bağ'da `Documents/firaset/`, Mac'le eşitleme oradaki `araclar/esitle.py`. Aynı adlı tipler (`Tema`, `Sure`, `Veri`…) modül sınırında ayrışır.
 `Moduller/*/…Modulu.swift` her modülün tek açık (public) giriş ekranıdır.
 
