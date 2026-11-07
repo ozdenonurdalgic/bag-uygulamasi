@@ -118,6 +118,8 @@ private struct IleriSeviye: View {
     let temeleDon: () -> Void
     @State private var panelAcik = false
     @State private var temelSor = false
+    /// Kitaplık tam ekran okurken kenar tutamağı gizlenir.
+    @State private var tutamakGizli = false
 
     /// Bağ'ın simgesindeki yeşil; modüllerin kendi vurgu renklerine karışmasın diye ayrı.
     private static let bagYesili = Color(red: 0.118, green: 0.478, blue: 0.353)
@@ -151,7 +153,7 @@ private struct IleriSeviye: View {
                 Group {
                     if panelAcik {
                         panel.transition(.move(edge: .trailing).combined(with: .opacity))
-                    } else {
+                    } else if !tutamakGizli {
                         tutamak.transition(.opacity)
                     }
                 }
@@ -159,6 +161,10 @@ private struct IleriSeviye: View {
                 .padding(.top, g.size.height * (panelAcik ? 0.1 : 0.32))
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: KitaplikBildirim.tamEkran)) { n in
+            withAnimation { tutamakGizli = (n.object as? Bool) ?? false }
+        }
+        .onChange(of: bolum) { _, _ in tutamakGizli = false }
         .sensoryFeedback(.selection, trigger: bolum)
         .sensoryFeedback(.impact(weight: .light), trigger: panelAcik)
         .confirmationDialog("Temel seviyeye dönülsün mü?", isPresented: $temelSor, titleVisibility: .visible) {
