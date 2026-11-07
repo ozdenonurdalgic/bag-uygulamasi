@@ -41,6 +41,7 @@ targets:
       - target: AnlamKit
       - target: GokyuzuKit
       - target: FirasetKit
+      - target: KitaplikKit
       - target: KibleKontrol
     settings:
       base:
@@ -116,6 +117,13 @@ targets:
         excludes: [EzberApp.swift, Assets.xcassets]
       - Moduller/EzberKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.ezberkit } }
+
+  KitaplikKit:
+    templates: [Modul]
+    sources:
+      - ../kitaplik-uygulamasi/Kitaplik
+      - Moduller/KitaplikKit
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.kitaplikkit } }
 
   EsmaKit:
     templates: [Modul]
