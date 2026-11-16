@@ -14,6 +14,7 @@ import IkiMealKit
 import AnlamKit
 import GokyuzuKit
 import FirasetKit
+import TohumKit
 
 @main
 struct BagApp: App {
@@ -23,7 +24,7 @@ struct BagApp: App {
 
     init() {
         // Ayet bildirimine dokununca Meal'de o ayet açılır; ön plandayken de bildirim görünür.
-        UNUserNotificationCenter.current().delegate = AyetBildirimi.temsilci
+        UNUserNotificationCenter.current().delegate = BildirimYonlendirici.ortak
     }
 
     var body: some Scene {
@@ -34,7 +35,7 @@ struct BagApp: App {
                 .onOpenURL { u in if u.host == "kible" { KibleKatmani.tamEkranAc() } }
         }
             // Rastgele ayet bildirimi zinciri uygulama her öne geldiğinde tamamlanır.
-            .onChange(of: evre) { _, yeni in if yeni == .active { AyetBildirimi.tazele() } }
+            .onChange(of: evre) { _, yeni in if yeni == .active { AyetBildirimi.tazele(); TohumBildirim.doldur() } }
     }
 }
 
@@ -45,7 +46,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, anlam, ezber, tekrar, esma, tecelli, okuma, kitaplik, peygamberler, gokyuzu, firaset
+    case zikir, meal, mealler, anlam, ezber, tekrar, esma, tecelli, okuma, kitaplik, peygamberler, gokyuzu, firaset, tohum
     var id: String { rawValue }
 
     var ad: String {
@@ -63,6 +64,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .peygamberler: "Peygamberler"
         case .gokyuzu: "Gökyüzü"
         case .firaset: "Firâset"
+        case .tohum: "Tohum"
         }
     }
 
@@ -81,6 +83,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .peygamberler: "hourglass"
         case .gokyuzu: "moon.stars"
         case .firaset: "eye"
+        case .tohum: "leaf"
         }
     }
 }
@@ -105,6 +108,13 @@ struct BagKok: View {
             withAnimation(.easeInOut(duration: 0.3)) {
                 seviye = .ileri
                 bolum = .meal
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: TohumBildirim.acilacak)) { _ in
+            ileriSor = false
+            withAnimation(.easeInOut(duration: 0.3)) {
+                seviye = .ileri
+                bolum = .tohum
             }
         }
         .sheet(isPresented: $ileriSor) {
@@ -151,6 +161,7 @@ private struct IleriSeviye: View {
                     case .peygamberler: PeygamberlerModulu()
                     case .gokyuzu: GokyuzuModulu()
                     case .firaset: FirasetModulu()
+                    case .tohum: TohumModulu()
                     }
                 }
                 .id(bolum)
@@ -288,5 +299,26 @@ private struct IleriSeviyeKarti: View {
             Button("Vazgeç") { kapat() }
         }
         .padding(24)
+    }
+}
+
+/// Nefs âyeti bildirimleri (Tohum) kendi bölümüne, geri kalanı Meal'in temsilcisine gider.
+final class BildirimYonlendirici: NSObject, UNUserNotificationCenterDelegate {
+    static let ortak = BildirimYonlendirici()
+
+    func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse,
+                                withCompletionHandler tamam: @escaping () -> Void) {
+        if r.notification.request.identifier.hasPrefix(TohumBildirim.onEk) {
+            let kunye = r.notification.request.content.userInfo["kunye"] as? String
+            DispatchQueue.main.async { TohumBildirim.ac(kunye: kunye) }
+            tamam()
+        } else {
+            AyetBildirimi.temsilci.userNotificationCenter(c, didReceive: r, withCompletionHandler: tamam)
+        }
+    }
+
+    func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification,
+                                withCompletionHandler goster: @escaping (UNNotificationPresentationOptions) -> Void) {
+        AyetBildirimi.temsilci.userNotificationCenter(c, willPresent: n, withCompletionHandler: goster)
     }
 }

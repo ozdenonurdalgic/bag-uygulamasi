@@ -45,6 +45,7 @@ targets:
       - target: PeygamberlerKit
       - target: TecelliKit
       - target: TekrarKit
+      - target: TohumKit
       - target: KibleKontrol
     settings:
       base:
@@ -55,10 +56,10 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Bağ
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Anlam ve Tekrar bölümlerinde okurken hangi kelimeleri doğru okuduğunu anlamak için; ses telefonda işlenir."
-        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek ve Tekrar bölümünde ezberden okuduğunu dinlemek için; kayıtlar yalnız telefonda kalır."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Meal ayetlerine sesli not kaydetmek ve Tekrar bölümünde ezberden okuduğunu dinlemek, Tohum'da kalbine geleni kaydetmek için; kayıtlar yalnız telefonda kalır."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Kıble yönünü bulmak ve gökyüzünü bulunduğun yerden görüldüğü gibi çizmek için konumun kullanılır; hiçbir yere gönderilmez."
         INFOPLIST_KEY_NSMotionUsageDescription: "Gökyüzü bölümünde telefonu tuttuğun yöndeki gökyüzünü göstermek için."
-        INFOPLIST_KEY_NSCameraUsageDescription: "Gökyüzü bölümünde Güneş sistemini masana yerleştirip kamerada göstermek için. Görüntü yalnız sen Orion videosu çektiğinde, telefonunda kaydedilir. Meallerde gözle geçiş açıkken ön kamera yalnız bakış yönünü ölçer, görüntü saklanmaz."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Gökyüzü bölümünde Güneş sistemini masana yerleştirip kamerada göstermek için. Görüntü yalnız sen Orion videosu çektiğinde, telefonunda kaydedilir. Meallerde gözle geçiş açıkken ön kamera yalnız bakış yönünü ölçer, görüntü saklanmaz. Tohum'da bir anı fotoğrafla kaydedersen fotoğraf yalnız telefonda kalır."
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Orion videosunu fotoğraflarına kaydetmek için."
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -141,6 +142,17 @@ targets:
       - ../tecelli-uygulamasi/Tecelli
       - Moduller/TecelliKit
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.tecellikit } }
+
+  TohumKit:
+    templates: [Modul]
+    sources:
+      - path: ../tohum/Tohum
+        excludes: [TohumApp.swift, Assets.xcassets]
+      - Moduller/TohumKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.tohumkit
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
 
   TekrarKit:
     templates: [Modul]
