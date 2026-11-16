@@ -164,13 +164,13 @@ private struct IleriSeviye: View {
 
                 Group {
                     if panelAcik {
-                        panel.transition(.move(edge: .trailing).combined(with: .opacity))
+                        panel(azamiYukseklik: g.size.height * 0.86).transition(.move(edge: .trailing).combined(with: .opacity))
                     } else if !tutamakGizli {
                         tutamak.transition(.opacity)
                     }
                 }
-                // Panel dokuz bölümle uzadı; açıkken yukarıdan başlar ki alta taşmasın.
-                .padding(.top, g.size.height * (panelAcik ? 0.1 : 0.32))
+                // Panel açıkken yukarıdan başlar; bölümler sığmazsa içinde kaydırılır.
+                .padding(.top, g.size.height * (panelAcik ? 0.04 : 0.32))
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: KitaplikBildirim.tamEkran)) { n in
@@ -204,7 +204,9 @@ private struct IleriSeviye: View {
             .accessibilityAction { ac() }
     }
 
-    private var panel: some View {
+    private func panel(azamiYukseklik: CGFloat) -> some View {
+        ScrollViewReader { kaydir in
+        ScrollView(.vertical) {
         VStack(spacing: 12) {
             ForEach(Bolum.allCases) { b in
                 Button {
@@ -220,6 +222,7 @@ private struct IleriSeviye: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(b.ad)
                 .accessibilityAddTraits(b == bolum ? .isSelected : [])
+                .id(b)
             }
             Divider().frame(width: 40)
             Button {
@@ -236,10 +239,17 @@ private struct IleriSeviye: View {
             .accessibilityLabel("Temel seviyeye dön")
         }
         .padding(12)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxHeight: azamiYukseklik)
+        .fixedSize(horizontal: true, vertical: false)
+        .onAppear { kaydir.scrollTo(bolum, anchor: .center) }
+        }
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
         .shadow(color: .black.opacity(0.15), radius: 16, y: 6)
         .padding(.trailing, 10)
-        .gesture(DragGesture(minimumDistance: 10).onEnded { d in
+        .simultaneousGesture(DragGesture(minimumDistance: 10).onEnded { d in
             if d.translation.width > 20 { kapat() }
         })
     }
