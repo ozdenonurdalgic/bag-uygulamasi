@@ -119,7 +119,7 @@ struct BagKok: View {
         }
         .sheet(isPresented: $ileriSor) {
             IleriSeviyeKarti { gec(.ileri) }
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
         }
     }
 
@@ -275,30 +275,41 @@ private struct IleriSeviyeKarti: View {
     @Environment(\.dismiss) private var kapat
 
     var body: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "arrow.up.forward.circle.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.tint)
-            Text("İleri seviye").font(.title2.bold())
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(Bolum.allCases) { b in
-                    Label(b.ad, systemImage: b.simge)
+        // Bölümler çoğaldıkça yarım ekrana sığmıyordu: liste kayar, düğmeler hep altta.
+        VStack(spacing: 14) {
+            ScrollView {
+                VStack(spacing: 16) {
+                    Image(systemName: "arrow.up.forward.circle.fill")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.tint)
+                    Text("İleri seviye").font(.title2.bold())
+                    LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading),
+                                        GridItem(.flexible(), alignment: .leading)], spacing: 10) {
+                        ForEach(Bolum.allCases) { b in
+                            Label(b.ad, systemImage: b.simge).lineLimit(1)
+                        }
+                    }
+                    .font(.body)
+                    Text("Namaz bölümü temel seviyede kalır. İstediğin zaman geri dönebilirsin.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
             }
-            .font(.body)
-            Text("Namaz bölümü temel seviyede kalır. İstediğin zaman geri dönebilirsin.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            Spacer(minLength: 0)
-            Button(action: gec) {
-                Text("İleri seviyeye geç").frame(maxWidth: .infinity)
+            .scrollBounceBehavior(.basedOnSize)
+            VStack(spacing: 10) {
+                Button(action: gec) {
+                    Text("İleri seviyeye geç").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                Button("Vazgeç") { kapat() }
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            Button("Vazgeç") { kapat() }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 16)
         }
-        .padding(24)
     }
 }
 
