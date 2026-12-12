@@ -21,6 +21,11 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Pomodoro: bitişte alarm, geri sayım Dynamic Island ve kilit ekranında. -->
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Pomodoro süresi bitince, telefon sessizde olsa da alarm çalsın ve geri sayım kilit ekranında görünsün diye.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<!-- Zikir'in metronomu kilit ekranında sürebilsin diye (zikir-uygulamasi/Zikir/Depo/ArkaPlanRitim.swift). -->
 	<key>UIBackgroundModes</key>
 	<array>

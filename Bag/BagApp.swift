@@ -1,4 +1,5 @@
 import SwiftUI
+import AppIntents
 import UserNotifications
 import NamazKit
 import ZikirKit
@@ -15,6 +16,12 @@ import AnlamKit
 import GokyuzuKit
 import FirasetKit
 import TohumKit
+import PomodoroKit
+
+/// Pomodoro'nun Canlı Etkinlik / alarm düğmeleri Bağ'ın içinde çalışır.
+struct BagEylemPaketi: AppIntentsPackage {
+    static var includedPackages: [any AppIntentsPackage.Type] { [PomodoroEylemPaketi.self] }
+}
 
 @main
 struct BagApp: App {
@@ -46,7 +53,7 @@ enum Seviye: String {
 
 /// İleri seviyenin bölümleri.
 enum Bolum: String, CaseIterable, Identifiable {
-    case zikir, meal, mealler, anlam, ezber, tekrar, esma, tecelli, okuma, kitaplik, peygamberler, gokyuzu, firaset, tohum
+    case zikir, meal, mealler, anlam, ezber, tekrar, esma, tecelli, okuma, kitaplik, peygamberler, gokyuzu, firaset, tohum, pomodoro
     var id: String { rawValue }
 
     var ad: String {
@@ -65,6 +72,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .gokyuzu: "Gökyüzü"
         case .firaset: "Firâset"
         case .tohum: "Tohum"
+        case .pomodoro: "Pomodoro"
         }
     }
 
@@ -84,6 +92,7 @@ enum Bolum: String, CaseIterable, Identifiable {
         case .gokyuzu: "moon.stars"
         case .firaset: "eye"
         case .tohum: "leaf"
+        case .pomodoro: "timer"
         }
     }
 }
@@ -162,6 +171,7 @@ private struct IleriSeviye: View {
                     case .gokyuzu: GokyuzuModulu()
                     case .firaset: FirasetModulu()
                     case .tohum: TohumModulu()
+                    case .pomodoro: PomodoroModulu()
                     }
                 }
                 .id(bolum)

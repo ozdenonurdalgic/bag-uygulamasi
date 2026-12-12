@@ -10,6 +10,7 @@ struct KibleKontrolPaketi: WidgetBundle {
         KibleKontrol()
         KibleKisayolu()
         VakitWidget()
+        if #available(iOS 26.0, *) { PomodoroCanli() }
     }
 }
 

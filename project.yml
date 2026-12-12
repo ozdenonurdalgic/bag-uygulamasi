@@ -46,6 +46,7 @@ targets:
       - target: TecelliKit
       - target: TekrarKit
       - target: TohumKit
+      - target: PomodoroKit
       - target: KibleKontrol
     settings:
       base:
@@ -75,6 +76,11 @@ targets:
       - KibleKontrol
       - Ortak
       - ../namaz-uygulamasi/Namaz/Model/NamazVakti.swift
+      - ../../pomodoro/Canli
+    # Pomodoro'nun Canlı Etkinliği PomodoroKit'in tiplerini ve düğme eylemlerini kullanır.
+    dependencies:
+      - target: PomodoroKit
+        embed: false
     entitlements:
       path: KibleKontrol/KibleKontrol.entitlements
       properties:
@@ -153,6 +159,17 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.tohumkit
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BAG_UYGULAMA"
+
+  # Pomodoro kendi klasöründe (~/pomodoro).
+  PomodoroKit:
+    templates: [Modul]
+    sources:
+      - ../../pomodoro/Pomodoro
+      - Moduller/PomodoroKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.bag.pomodorokit
+        APPLICATION_EXTENSION_API_ONLY: YES
 
   TekrarKit:
     templates: [Modul]
