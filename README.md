@@ -1,3 +1,19 @@
+# Bağ (iOS)
+
+A single iOS app (SwiftUI, iOS 18+) that brings fourteen learning and practice modules under one roof: prayer guide, dhikr counter, Qur'an word-by-word meaning, two translations side by side, memorization, Arabic reading course, library, prophets timeline, night sky and more. Works fully offline.
+
+## Engineering highlights
+- **Modular architecture:** each app lives in its own repository and is compiled into Bağ as a framework (`NamazKit`, `ZikirKit`, `MealKit`, `EzberKit`, …) through one XcodeGen `project.yml`. The standalone apps still build on their own.
+- **Clean module boundaries:** every module exposes a single public entry screen; resources load from the module's own bundle; settings live in per-module `UserDefaults` suites.
+- **Two levels:** a simple mode that shows only the prayer guide, and an advanced mode with a side panel for every module. The app remembers the open module, tab and sub-screen.
+- **Home-screen widget** for prayer times, shared with the app through an App Group.
+- **Data migration script** that moves user data from the older standalone apps into Bağ.
+
+**Tech:** Swift, SwiftUI, WidgetKit, App Groups, XcodeGen, shell and Python tooling.
+
+---
+*Türkçe açıklama aşağıda.*
+
 # Bağ
 
 Namaz, Zikir, Kelime Meal, Ezber ve Firâset uygulamalarının tek çatısı. Yalnız iOS (18+).
